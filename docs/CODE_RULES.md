@@ -28,7 +28,7 @@
 |---|---|---|
 | 1 | 컨트롤러 반환 타입 | 컨트롤러 매핑 메서드는 `ResponseEntity<T>` 반환 필수 (void인 경우 `ResponseEntity<Void>`) |
 | 2 | Swagger 어노테이션 | 컨트롤러 public 매핑 메서드는 `@Operation(summary, description)` 필수. 파라미터에 `@Parameter(description)` 필수 |
-| 3 | DTO `@Schema` | DTO 필드에 `@Schema(description = "한글 설명", example = "예시값")` 필수. description은 한글로 작성 |
+| 3 | DTO `@Schema` | DTO와 데이터를 담는 record(내부용 · 외부 API 응답 · 이벤트 포함)는 클래스 `@Schema(description = "한글 설명")`와 모든 필드 `@Schema(description = "한글 설명", example = "예시값")`가 **둘 다** 있어야 통과. 한쪽만 있으면 위반. description은 한글로 작성하고, null이 될 수 있는 필드는 언제 null인지도 적는다 |
 | 4 | `@RequestMapping` 경로 | 컨트롤러 경로는 `/api/v1`, `/api/v2`, `/api/v3` 중 하나로 시작 필수 |
 | 5 | 레이어 의존성 방향 | `Controller → Service → Repository` 단방향만 허용. 역방향 의존 금지 |
 | 6 | 클래스 네이밍 접미사 | Controller/Service/Repository 클래스는 각각 해당 접미사 필수 |
