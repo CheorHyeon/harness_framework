@@ -41,7 +41,9 @@
 - CRITICAL: `@Autowired` 필드 주입 금지 — 생성자 주입만 허용하며, `@RequiredArgsConstructor` 우선 사용
 - CRITICAL: 컨트롤러 public 매핑 메서드에 `@Operation(summary, description)` 필수, 파라미터에 `@Parameter(description)` 필수
 - 주석은 한글로 작성한다
-- 주요 로직 흐름에서 큰 단계별로 한 줄 한글 주석을 남긴다. 코드를 그대로 옮겨 적는 주석은 금지
+- 주석은 "큰 흐름"과 "왜"를 쓴다. 코드 한 줄을 그대로 옮긴 "무엇" 주석은 쓰지 않는다
+- 업무 규칙이 걸린 조건문(if · if-else · switch · while) 위에는 어떤 경우인지와 왜 그렇게 처리하는지 한 줄로 남긴다. if-else 는 맨 위에 한 번에 적는다. 외부 코드값(PG 응답 코드 등)은 뜻을 같이 적는다
+- 단순 null · 빈 값 확인처럼 읽으면 바로 아는 조건에는 달지 않는다
 
 ### API 응답 변경 시 스웨거 업데이트
 
@@ -103,6 +105,17 @@ public PostListResponse getPosts(Long cursor, int size) {
 
     // 응답 DTO 조합
     return PostListResponse.of(posts, commentsByPostId, correctedSize);
+}
+```
+
+```java
+// 이번에 취소됐으면 응답의 취소 일시, 콘솔에서 이미 취소한 거래면 거래 조회의 취소 일시를 쓴다. 그 외 코드는 환불 실패
+if (CANCELLED.equals(resultCode)) {
+    ...
+} else if (ALREADY_CANCELLED.equals(resultCode)) {
+    ...
+} else {
+    throw rejected(response);
 }
 ```
 
